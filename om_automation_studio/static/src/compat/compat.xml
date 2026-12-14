@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="om_automation_studio.RecordSelector" owl="1">
+        <div class="o_om_wd_record_selector o_input_dropdown">
+            <AutoComplete value="state.name" sources="sources" placeholder="props.placeholder || ''"
+                          onSelect.bind="onSelect" onChange.bind="onChange" autoSelect="true"/>
+        </div>
+    </t>
+
+    <t t-name="om_automation_studio.MultiRecordSelector" owl="1">
+        <div class="o_om_wd_record_selector d-flex flex-wrap align-items-center gap-1">
+            <span t-foreach="tags" t-as="tag" t-key="tag.id" class="badge rounded-pill text-bg-light border">
+                <t t-esc="tag.name"/>
+                <a href="#" class="ms-1 text-muted" t-on-click.prevent="() => this.remove(tag.id)" title="Remove">
+                    <i class="fa fa-times"/>
+                </a>
+            </span>
+            <div class="flex-grow-1 o_input_dropdown">
+                <AutoComplete value="''" sources="sources" placeholder="props.placeholder || ''"
+                              onSelect.bind="onSelect" resetOnSelect="true"/>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="om_automation_studio.DomainSelector" owl="1">
+        <DomainSelector resModel="props.resModel" value="props.domain" update="props.update"
+                        readonly="props.readonly" isDebugMode="props.isDebugMode"
+                        className="props.className"/>
+    </t>
+
+</templates>
